@@ -1,0 +1,6 @@
+node_modules/
+android/
+*.jks
+*.keystore
+release.jks
+.DS_Store
