@@ -1,0 +1,9 @@
+{
+  "appId": "io.github.aaroncav2.trelliq",
+  "appName": "Trelliq",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0b111b",
+    "allowMixedContent": false
+  }
+}
