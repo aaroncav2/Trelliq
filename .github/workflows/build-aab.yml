@@ -80,11 +80,7 @@ jobs:
           p = "android/app/src/main/AndroidManifest.xml"
           with open(p, "r", encoding="utf-8") as f:
               xml = f.read()
-          # REPLACE ca-app-pub-3803404376404349~REPLACE_WITH_TRELLIQ_APP_ID with your real Trelliq AdMob App ID
-          admob_app_id = "ca-app-pub-3803404376404349~REPLACE_WITH_TRELLIQ_APP_ID"
-          if "REPLACE_WITH_" in admob_app_id:
-              # Fallback to Google sample App ID so debug builds never crash before you paste your real App ID
-              admob_app_id = "ca-app-pub-3940256099942544~3347511713"
+          admob_app_id = "ca-app-pub-3803404376404349~8651682372"
           meta = f'        <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="{admob_app_id}" />\n    </application>'
           if "com.google.android.gms.ads.APPLICATION_ID" not in xml:
               xml = xml.replace("</application>", meta, 1)
