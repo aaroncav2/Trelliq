@@ -8,13 +8,9 @@
 (() => {
   'use strict';
 
-  // =========================================================================
-  // REPLACE THESE TWO IDs WITH YOUR NEW TRELLIQ AD UNIT IDs FROM ADMOB
-  // (Publisher ID: pub-3803404376404349 — create a new Android app "Trelliq"
-  //  in AdMob, then paste the Banner and Interstitial Ad Unit IDs below.)
-  // =========================================================================
-  const TRELLIQ_BANNER_AD_UNIT_ID = 'ca-app-pub-3803404376404349/REPLACE_WITH_TRELLIQ_BANNER_ID';
-  const TRELLIQ_INTERSTITIAL_AD_UNIT_ID = 'ca-app-pub-3803404376404349/REPLACE_WITH_TRELLIQ_INTERSTITIAL_ID';
+  // Production Trelliq AdMob Ad Unit IDs (Publisher ID: pub-3803404376404349)
+  const TRELLIQ_BANNER_AD_UNIT_ID = 'ca-app-pub-3803404376404349/6982096220';
+  const TRELLIQ_INTERSTITIAL_AD_UNIT_ID = 'ca-app-pub-3803404376404349/8374681903';
 
   // Google official Android test IDs (used automatically if placeholders are not yet replaced)
   const TEST_BANNER_ID = 'ca-app-pub-3940256099942544/6300978111';
