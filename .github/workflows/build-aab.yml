@@ -6,11 +6,11 @@ on:
       version_code:
         description: 'Android versionCode (must be higher than previous Play Store upload)'
         required: true
-        default: '2'
+        default: '3'
       version_name:
         description: 'Android versionName shown on Google Play'
         required: true
-        default: '1.1.0'
+        default: '3.0.0'
 
 jobs:
   build:
@@ -35,8 +35,8 @@ jobs:
 
       - name: Set SDK versions (API 36), versionCode/versionName & fix Android 15/16 edge-to-edge insets
         env:
-          VERSION_CODE: ${{ inputs.version_code || '2' }}
-          VERSION_NAME: ${{ inputs.version_name || '1.1.0' }}
+          VERSION_CODE: ${{ inputs.version_code || '3' }}
+          VERSION_NAME: ${{ inputs.version_name || '3.0.0' }}
         run: |
           python3 - << 'EOF'
           import os, re
@@ -52,8 +52,8 @@ jobs:
           with open("android/gradle.properties", "a", encoding="utf-8") as f:
               f.write("\nandroid.suppressUnsupportedCompileSdk=36\n")
 
-          vc = os.environ.get("VERSION_CODE", "2").strip() or "2"
-          vn = os.environ.get("VERSION_NAME", "1.1.0").strip() or "1.1.0"
+          vc = os.environ.get("VERSION_CODE", "3").strip() or "3"
+          vn = os.environ.get("VERSION_NAME", "3.0.0").strip() or "3.0.0"
 
           bg = "android/app/build.gradle"
           with open(bg, "r", encoding="utf-8") as f:
@@ -167,11 +167,11 @@ jobs:
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Trelliq-AAB-v${{ inputs.version_name || '1.1.0' }}
+          name: Trelliq-AAB-v${{ inputs.version_name || '3.0.0' }}
           path: android/app/build/outputs/bundle/release/app-release.aab
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Trelliq-Debug-APK-v${{ inputs.version_name || '1.1.0' }}
+          name: Trelliq-Debug-APK-v${{ inputs.version_name || '3.0.0' }}
           path: android/app/build/outputs/apk/debug/app-debug.apk
