@@ -2,6 +2,15 @@ name: Build Signed Android AAB
 
 on:
   workflow_dispatch:
+    inputs:
+      version_code:
+        description: 'Android versionCode (must be higher than previous Play Store upload)'
+        required: true
+        default: '2'
+      version_name:
+        description: 'Android versionName shown on Google Play'
+        required: true
+        default: '1.1.0'
 
 jobs:
   build:
@@ -24,10 +33,13 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Set SDK versions (API 36), versionCode 2 (1.0.1) & fix Android 15/16 edge-to-edge insets
+      - name: Set SDK versions (API 36), versionCode/versionName & fix Android 15/16 edge-to-edge insets
+        env:
+          VERSION_CODE: ${{ inputs.version_code || '2' }}
+          VERSION_NAME: ${{ inputs.version_name || '1.1.0' }}
         run: |
           python3 - << 'EOF'
-          import re
+          import os, re
           p = "android/variables.gradle"
           with open(p, "r", encoding="utf-8") as f:
               txt = f.read()
@@ -40,11 +52,14 @@ jobs:
           with open("android/gradle.properties", "a", encoding="utf-8") as f:
               f.write("\nandroid.suppressUnsupportedCompileSdk=36\n")
 
+          vc = os.environ.get("VERSION_CODE", "2").strip() or "2"
+          vn = os.environ.get("VERSION_NAME", "1.1.0").strip() or "1.1.0"
+
           bg = "android/app/build.gradle"
           with open(bg, "r", encoding="utf-8") as f:
               btxt = f.read()
-          btxt = re.sub(r"versionCode\s+\d+", "versionCode 2", btxt)
-          btxt = re.sub(r'versionName\s+"[^"]*"', 'versionName "1.0.1"', btxt)
+          btxt = re.sub(r"versionCode\s+\d+", f"versionCode {vc}", btxt)
+          btxt = re.sub(r'versionName\s+"[^"]+"', f'versionName "{vn}"', btxt)
           with open(bg, "w", encoding="utf-8") as f:
               f.write(btxt)
 
@@ -152,11 +167,11 @@ jobs:
       - name: Upload AAB artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Trelliq-AAB
+          name: Trelliq-AAB-v${{ inputs.version_name || '1.1.0' }}
           path: android/app/build/outputs/bundle/release/app-release.aab
 
       - name: Upload Debug APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Trelliq-Debug-APK
+          name: Trelliq-Debug-APK-v${{ inputs.version_name || '1.1.0' }}
           path: android/app/build/outputs/apk/debug/app-debug.apk
